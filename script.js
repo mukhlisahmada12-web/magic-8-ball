@@ -1,4 +1,23 @@
 (function () {
+  // ---------- Light / dark theme ----------
+  var root = document.documentElement, themeBtn = document.getElementById("theme");
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function currentTheme() {
+    return root.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
+  }
+  function paintToggle() {
+    var dark = currentTheme() === "dark";
+    themeBtn.textContent = dark ? "\u2600" : "\u263e";
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  themeBtn.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("m8-theme", next); } catch (e) {}
+    paintToggle();
+  });
+  paintToggle();
+
   // Fallback used if answers.json can't be loaded (for example, opening index.html straight from disk).
   var answers = [
     "It is certain", "It is decidedly so", "Without a doubt", "Yes, definitely", "You may rely on it",
