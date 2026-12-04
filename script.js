@@ -18,6 +18,38 @@
   });
   paintToggle();
 
+  // ---------- Ball color ----------
+  var presets = [
+    ["Classic black", "#0b0b0d"], ["Crimson", "#b3172b"], ["Orange", "#e8710a"], ["Emerald", "#0f8a4f"],
+    ["Ocean", "#1565c0"], ["Violet", "#6a2fb5"], ["Pink", "#e0408f"]
+  ];
+  var swatchBox = document.getElementById("swatches"), custom = document.getElementById("custom");
+  function mixWhite(hex, t) {
+    var n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    return "rgb(" + c.map(function (v) { return Math.round(v + (255 - v) * t); }).join(",") + ")";
+  }
+  function applyColor(hex, save) {
+    root.style.setProperty("--ball-base", hex);
+    root.style.setProperty("--ball-mid", mixWhite(hex, 0.08));
+    root.style.setProperty("--ball-hi", mixWhite(hex, hex.toLowerCase() === "#0b0b0d" ? 0.27 : 0.38));
+    custom.value = hex;
+    Array.prototype.forEach.call(swatchBox.children, function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.hex.toLowerCase() === hex.toLowerCase()));
+    });
+    if (save) { try { localStorage.setItem("m8-ball-color", hex); } catch (e) {} }
+  }
+  presets.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "swatch"; b.dataset.hex = p[1];
+    b.style.background = p[1]; b.title = p[0]; b.setAttribute("aria-label", p[0] + " ball");
+    b.addEventListener("click", function () { applyColor(p[1], true); });
+    swatchBox.appendChild(b);
+  });
+  custom.addEventListener("input", function () { applyColor(custom.value, true); });
+  var savedColor = null;
+  try { savedColor = localStorage.getItem("m8-ball-color"); } catch (e) {}
+  applyColor(/^#[0-9a-f]{6}$/i.test(savedColor || "") ? savedColor : presets[0][1], false);
+
   // Fallback used if answers.json can't be loaded (for example, opening index.html straight from disk).
   var answers = [
     "It is certain", "It is decidedly so", "Without a doubt", "Yes, definitely", "You may rely on it",
