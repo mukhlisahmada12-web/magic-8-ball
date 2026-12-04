@@ -1,32 +1,48 @@
+/* ---------- Theme tokens ---------- */
 :root{
-  --felt:#0f3d3a; --felt-deep:#0a2b29; --chalk:#f1efe4; --chalk-dim:#b9c9c2;
-  --ball:#0b0b0d; --glass:#1a1a7a; --die:#3d3dd6; --focus:#ffd25a;
+  /* fixed colors (same in both themes) */
+  --chalk:#f1efe4; --ink:#0b0b0d; --ball-base:#0b0b0d; --ball-hi:#4a4a52; --ball-mid:#1b1b20; --glass:#1a1a7a; --die:#3d3dd6; --focus:#ffb000;
+  /* light theme (default) */
+  --bg1:#eaf6f1; --bg2:#c8e5da; --text:#0f2b28; --dim:#3d5c57;
+  --field:rgba(15,43,40,.06); --field-border:rgba(15,43,40,.35);
+  --btn-bg:#0f2b28; --btn-text:#f1efe4; --card:rgba(15,43,40,.07);
+  color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --felt:#0c3330; --felt-deep:#071f1d; }
+  :root:not([data-theme="light"]){
+    --bg1:#0c3330; --bg2:#071f1d; --text:#f1efe4; --dim:#b9c9c2;
+    --field:rgba(255,255,255,.08); --field-border:rgba(241,239,228,.35);
+    --btn-bg:#f1efe4; --btn-text:#0b0b0d; --card:rgba(255,255,255,.07);
+    --focus:#ffd25a; color-scheme:dark;
+  }
 }
-:root[data-theme="dark"]{ --felt:#0c3330; --felt-deep:#071f1d; }
+:root[data-theme="dark"]{
+  --bg1:#0c3330; --bg2:#071f1d; --text:#f1efe4; --dim:#b9c9c2;
+  --field:rgba(255,255,255,.08); --field-border:rgba(241,239,228,.35);
+  --btn-bg:#f1efe4; --btn-text:#0b0b0d; --card:rgba(255,255,255,.07);
+  --focus:#ffd25a; color-scheme:dark;
+}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{
-  margin:0; min-height:100vh; color:var(--chalk);
-  background:radial-gradient(ellipse at 50% 30%, var(--felt) 0%, var(--felt-deep) 100%);
+  margin:0; min-height:100vh; color:var(--text); transition:background .3s, color .3s;
+  background:radial-gradient(ellipse at 50% 30%, var(--bg1) 0%, var(--bg2) 100%);
   font-family:"Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
   display:flex; flex-direction:column; align-items:center; padding:28px 20px 40px;
 }
 h1{font-size:clamp(2rem,6vw,3.2rem); font-weight:800; margin:0 0 6px; letter-spacing:-.02em; text-align:center}
-.sub{margin:0 0 26px; color:var(--chalk-dim); text-align:center; max-width:34ch}
+.sub{margin:0 0 26px; color:var(--dim); text-align:center; max-width:34ch}
 .ask{display:flex; gap:10px; width:min(460px,100%); margin-bottom:34px}
 .ask input{
-  flex:1; min-width:0; padding:12px 16px; font:inherit; color:var(--chalk);
-  background:rgba(255,255,255,.08); border:2px solid rgba(241,239,228,.35); border-radius:999px;
+  flex:1; min-width:0; padding:12px 16px; font:inherit; color:var(--text);
+  background:var(--field); border:2px solid var(--field-border); border-radius:999px;
 }
-.ask input::placeholder{color:var(--chalk-dim)}
+.ask input::placeholder{color:var(--dim)}
 button{font:inherit; cursor:pointer}
 .ask button{
-  padding:12px 20px; font-weight:700; color:var(--ball); background:var(--chalk);
+  padding:12px 20px; font-weight:700; color:var(--btn-text); background:var(--btn-bg);
   border:0; border-radius:999px;
 }
 :focus-visible{outline:3px solid var(--focus); outline-offset:3px}
@@ -34,7 +50,7 @@ button{font:inherit; cursor:pointer}
 .stage{width:min(340px,82vw); aspect-ratio:1; position:relative}
 .ball{
   all:unset; cursor:pointer; display:block; width:100%; height:100%; border-radius:50%; position:relative;
-  background:radial-gradient(circle at 32% 26%, #4a4a52 0%, #1b1b20 22%, var(--ball) 60%);
+  background:radial-gradient(circle at 32% 26%, var(--ball-hi) 0%, var(--ball-mid) 22%, var(--ball-base) 60%);
   box-shadow:0 30px 40px -12px rgba(0,0,0,.65), inset -14px -18px 36px rgba(0,0,0,.7);
 }
 .ball:focus-visible{outline:3px solid var(--focus); outline-offset:6px}
@@ -53,7 +69,7 @@ button{font:inherit; cursor:pointer}
 }
 .eight{
   position:absolute; inset:0; margin:auto; width:62%; aspect-ratio:1; border-radius:50%;
-  background:var(--chalk); color:var(--ball); font-weight:800; font-size:clamp(2rem,9vw,3.4rem);
+  background:var(--chalk); color:var(--ink); font-weight:800; font-size:clamp(2rem,9vw,3.4rem);
   display:flex; align-items:center; justify-content:center; transition:opacity .5s;
 }
 .die{
@@ -64,16 +80,37 @@ button{font:inherit; cursor:pointer}
 .die span{display:block; text-align:center; font-weight:700; line-height:1.15; font-size:clamp(.72rem,2.9vw,1rem); color:#e8ecff}
 .ball.revealed .eight{opacity:0}
 .ball.revealed .die{opacity:1}
-.hint{margin:26px 0 0; color:var(--chalk-dim); min-height:1.4em; text-align:center}
+.hint{margin:26px 0 0; color:var(--dim); min-height:1.4em; text-align:center}
 .question{margin:12px 0 0; font-weight:700; text-align:center; min-height:1.4em; max-width:40ch}
 
 .history{width:min(460px,100%); margin-top:34px}
 .history h2{font-size:1.05rem; margin:0 0 10px}
 .history ol{list-style:none; margin:0; padding:0; display:grid; gap:8px}
-.history li{background:rgba(255,255,255,.07); border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; gap:12px}
-.history li small{color:var(--chalk-dim)}
+.history li{background:var(--card); border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; gap:12px}
+.history li small{color:var(--dim)}
 .history li b{white-space:nowrap}
-.empty{color:var(--chalk-dim); margin:0}
+.empty{color:var(--dim); margin:0}
 @media (prefers-reduced-motion: reduce){
   .ball.shake{animation:none} .die,.eight{transition:none}
 }
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle{
+  position:absolute; top:calc(env(safe-area-inset-top,0px) + 14px); right:16px;
+  width:44px; height:44px; border-radius:50%; font-size:1.3rem; line-height:1;
+  color:var(--text); background:var(--field); border:2px solid var(--field-border);
+  display:flex; align-items:center; justify-content:center;
+}
+.theme-toggle:hover{background:var(--card)}
+
+/* ---------- Ball color picker ---------- */
+.colors{width:min(460px,100%); margin-top:30px; text-align:center}
+.colors h2{font-size:1.05rem; margin:0 0 12px}
+.swatches{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:14px}
+.swatch{
+  width:36px; height:36px; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.55);
+  box-shadow:inset -3px -4px 8px rgba(0,0,0,.35);
+}
+.swatch[aria-pressed="true"]{box-shadow:inset -3px -4px 8px rgba(0,0,0,.35), 0 0 0 3px var(--bg1), 0 0 0 5px var(--text)}
+.custom{display:inline-flex; align-items:center; gap:10px; color:var(--dim); font-weight:700}
+.custom input{width:44px; height:34px; padding:0; border:2px solid var(--field-border); border-radius:8px; background:none; cursor:pointer}

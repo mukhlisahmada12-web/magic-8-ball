@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Magic 8 Ball</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
+<script>
+  // Apply the saved theme before first paint to avoid a flash
+  try { var t = localStorage.getItem("m8-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<button class="theme-toggle" id="theme" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
+
 <h1>Magic 8 Ball</h1>
 <p class="sub">Think of a yes-or-no question, then shake the ball.</p>
 
@@ -27,6 +33,12 @@
 
 <p class="question" id="asked"></p>
 <p class="hint" id="hint" role="status" aria-live="polite">Click the ball or press Enter.</p>
+
+<section class="colors" aria-label="Ball color">
+  <h2>Ball color</h2>
+  <div class="swatches" id="swatches" role="group" aria-label="Preset ball colors"></div>
+  <label class="custom">Custom <input type="color" id="custom" value="#0b0b0d" aria-label="Pick a custom ball color"></label>
+</section>
 
 <section class="history" aria-label="Past answers">
   <h2>Your last answers</h2>
